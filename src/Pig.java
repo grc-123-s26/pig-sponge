@@ -24,9 +24,31 @@ public class Pig {
         assertEqual(5, pigLatin("e"), "e");
     }
 
+    private static Boolean startsWithVowel(String word) {
+    Character[] vowels = {'a', 'e', 'i', 'o', 'u'};
+        for (Character vowel : vowels) {
+            if (word.charAt(0) == vowel) {
+                return true;
+            }
+        }
+        return false; // No matching starting characters? The word doesn't start with a vowel
+    }
+
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String[] words = sentence.split(" ");
+        String newSentence = "";
+        for (String word : words) {
+            if (startsWithVowel(word)) {
+                newSentence += word + " "; //Spaces were removed by the split, so add one on to the word
+                continue;
+            }
+            String startingLetter = word.substring(0, 1); // "latin" > "l"
+            String restOfWord = word.substring(1); // "latin" > "atin"
+            String newWord = restOfWord + startingLetter + "ay "; // "latin" > "atin" + "l" + "ay "
+            newSentence += newWord;
+        }
+        return newSentence.trim(); //Remove extra whitespace
     }
 
 
