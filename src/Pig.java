@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Pig {
 
     /*
@@ -26,7 +28,20 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        String output = "";
+        String[] words = sentence.split(" ");
+        for(String word : words){
+            if(word.charAt(0) == 'a' || word.charAt(0) == 'u' ||word.charAt(0) == 'e' 
+            || word.charAt(0) == 'i' || word.charAt(0) == 'o'){
+                output += word + " ";
+            }
+            else{
+                char first = word.charAt(0);
+                output += word.substring(1, word.length()) + first + "ay ";
+            }
+        }
+        output = output.substring(0, output.length() - 1);
+        return output;
     }
 
 
