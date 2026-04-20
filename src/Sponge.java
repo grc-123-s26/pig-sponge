@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Sponge {
 
   /*
@@ -31,9 +33,56 @@ public class Sponge {
     assertEqual(6, spongeCase("e"), "e");
   }
 
+  //take the input and split(" ") it into a string array
+  //make it all lowercase
+  //make a variable to hold the return statement
+  //for each item in the string array turn it into a character array
+    //declare and clear the string varriable
+    //then make boolean for upper or lowercase, set it to true, which means lowercase
+    //for each character in the character array
+      //if lowercase is true
+        //set lowercase to false
+        //Character.toLowerCase()
+        //+= to string varraible
+      //if lowercase is false
+        //set lowercase to true
+        //character.toUpperCase()
+        //+= to string varraible
+    //add the space and add the string variable to the return variable
+
+
+
+      
+
+
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    sentence = sentence.toLowerCase(null);
+
+    String[] sentArray = sentence.split(" ");
+    String returnSponge = "";
+    ArrayList<Character> wordArray = new ArrayList<>();
+    boolean isLowerCase = true;
+
+    for (String word : sentArray) {
+      isLowerCase = true;
+      for (char letter : word.toCharArray()) {
+        if (isLowerCase) {
+          wordArray.add(letter);
+          isLowerCase = false;
+        } else {
+          letter = Character.toUpperCase(letter); //this i had to look up, the difference in interaction between prim or String the method working different
+          wordArray.add(letter);
+          isLowerCase = true;
+        }
+      }
+      for (char let : wordArray) {
+        returnSponge += let;
+      }
+      returnSponge += " ";
+      wordArray.clear();
+    }
+    return returnSponge;
   }
 
 
