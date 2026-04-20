@@ -28,18 +28,29 @@ public class Pig {
     public static String pigLatin(String sentence) {
         // learned from sponge solution + independent practice;
         String change = "";
-        String [] letter = sentence.split(" ");
+        String [] words = sentence.split(" ");
 
-        for(int i=0; i<letter.length; i++){
-            String word = letter[i];
-            if(sentence.charAt(0) == 'a' || sentence.charAt(0) == 'e' || sentence.charAt(0) == 'i' || sentence.charAt(0) == 'o' || sentence.charAt(0) == 'u'){
-                    change = sentence;
+        for(int i=0; i<words.length; i++){
+            String word = words[i];
+            char first = word.charAt(0);
+            if(first == 'a' || first == 'e' || first == 'i' || first == 'o' || first == 'u'){
+                    change += word;
             }
             else{
-                String changeWord = word.substring(1);
-                changeWord += "ay";
-                change = changeWord;
+                // for one-letter words
+                if(word.length() == 1){
+                    change = word + "ay";
+                }
+                else{
+                    String changeWord = word.substring(1);
+                    changeWord += first;
+                    changeWord += "ay";
+                    change += changeWord;
+                }
 
+            }
+            if(i < words.length - 1){
+                change += " ";
             }
     
         }
