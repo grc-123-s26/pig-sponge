@@ -33,8 +33,50 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    // never used the split function before
+    // did a little research to fogure how to use it on my own outside you solution
+    String[] words = sentence.split(" ");
+
+    // create result and store as empty
+    String result = "";
+
+    // loop through each word in sentence
+    for (String loop: words) {
+
+      // change each word to upper and lower case and space in between each word
+      result += spongeSingleWord(loop) + " ";
+    }
+
+    // remove space at end
+    result = result.substring(0, result.length() - 1);
+
+    return result;
   }
+
+  // realize i needed helper method after looking at solution
+  // word starts with lower case and alternates
+  private static String spongeSingleWord(String loop) {
+    String newWord = "";
+
+
+    // loop through each letter in the word
+    for (int i=0; i<loop.length(); i++) {
+      if (i % 2 == 0) {
+
+        // add lowercase
+        newWord += Character.toLowerCase(loop.charAt(i));
+      } 
+      else {
+
+        // add upper case
+        newWord += Character.toUpperCase(loop.charAt(i));
+      }
+    }
+
+    return newWord;
+  }
+
+
 
 
   // Method to help with testing, you do not need to read this.

@@ -26,7 +26,36 @@ public class Pig {
 
     // Implement your solution here!
     public static String pigLatin(String sentence) {
-        return null;
+        // learned from sponge solution + independent practice;
+        String change = "";
+        String [] words = sentence.split(" ");
+
+        for(int i=0; i<words.length; i++){
+            String word = words[i];
+            char first = word.charAt(0);
+            if(first == 'a' || first == 'e' || first == 'i' || first == 'o' || first == 'u'){
+                    change += word;
+            }
+            else{
+                // for one-letter words
+                if(word.length() == 1){
+                    change = word + "ay";
+                }
+                else{
+                    String changeWord = word.substring(1);
+                    changeWord += first;
+                    changeWord += "ay";
+                    change += changeWord;
+                }
+
+            }
+            if(i < words.length - 1){
+                change += " ";
+            }
+    
+        }
+    
+        return change;
     }
 
 
