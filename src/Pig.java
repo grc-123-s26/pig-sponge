@@ -25,10 +25,24 @@ public class Pig {
     }
 
     // Implement your solution here!
-    public static String pigLatin(String sentence) {
-        return null;
+      public static String pigLatin(String sentence) {
+    // Split the sentence into words
+    String[] words = sentence.split(" ");
+    // Initialize the result as an empty string
+    String result = "";
+
+    // Loop through each word in the sentence
+    for (String word : words) {
+      // Convert the word to Pig Latin and add it to the result
+      result += pigLatinSingleWord(word);
+      result += " ";
     }
 
+    // Remove the extra space at the end
+    result = result.substring(0, result.length() - 1);
+
+    return result;
+  }
 
 
 

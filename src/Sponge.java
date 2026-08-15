@@ -33,7 +33,13 @@ public class Sponge {
 
   // Implement your solution here!
   public static String spongeCase(String sentence) {
-    return null;
+    String[] words = sentence.split(" ");
+    String result = ""; 
+    for (String word : words) {
+      result += spongeCaseSingleWord(word);
+      result += " ";
+      
+    }
   }
 
 
